@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 14px;
+  --background: #0a0e1a;
+  --foreground: #d4c5b9;
+  --card: #1a1625;
+  --card-foreground: #d4c5b9;
+  --primary: #8b7ab8;
+  --primary-foreground: #f5f0e8;
+  --secondary: #2a1f3d;
+  --secondary-foreground: #d4c5b9;
+  --muted: #1e1a2e;
+  --muted-foreground: #7a7288;
+  --accent: #c9a961;
+  --accent-foreground: #1a1625;
+  --destructive: #8b3a3a;
+  --destructive-foreground: #f5f0e8;
+  --border: #4a3f5c;
+  --input: #0d0b14;
+  --ring: #8b7ab8;
+  --radius: 0px;
+}
+
+/* Light Mode Colors */
+:root:not(.dark) {
+  --background: #f5f0e8;
+  --foreground: #2a1f3d;
+  --card: #e5d5ea;
+  --card-foreground: #2a1f3d;
+  --primary: #6b4f9b;
+  --primary-foreground: #f5f0e8;
+  --secondary: #d4c5b9;
+  --secondary-foreground: #2a1f3d;
+  --muted: #c5b5da;
+  --muted-foreground: #4a3f5c;
+  --accent: #c9a961;
+  --accent-foreground: #1a1625;
+  --destructive: #cb5a5a;
+  --destructive-foreground: #f5f0e8;
+  --border: #a89bc9;
+  --input: #ffffff;
+  --ring: #6b4f9b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Press Start 2P', cursive;
+    image-rendering: pixelated;
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Pixel Art Specific Styles */
+canvas {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Custom Scrollbar - Dark Fantasy */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0b14;
+  border: 2px solid #4a3f5c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8b7ab8;
+  border: 2px solid #2a1f3d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a89bc9;
+}
+
+/* Pixel Button Styles - Dark Fantasy */
+.pixel-btn {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  padding: 12px 20px;
+  border: 4px solid;
+  cursor: pointer;
+  transition: all 0.1s;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.8);
+  position: relative;
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8);
+}
+
+.pixel-btn-primary {
+  background: #8b7ab8;
+  color: #f5f0e8;
+  border-color: #6b5a98;
+}
+
+.pixel-btn-primary:hover {
+  background: #a89bc9;
+  box-shadow: 0 0 20px rgba(139, 122, 184, 0.5), 4px 4px 0px rgba(0, 0, 0, 0.8);
+}
+
+.pixel-btn-secondary {
+  background: #2a1f3d;
+  color: #d4c5b9;
+  border-color: #1a0f2d;
+}
+
+.pixel-btn-secondary:hover {
+  background: #3a2f4d;
+  border-color: #4a3f5c;
+}
+
+.pixel-btn-danger {
+  background: #8b3a3a;
+  color: #f5f0e8;
+  border-color: #6b2a2a;
+}
+
+.pixel-btn-danger:hover {
+  background: #9b4a4a;
+  box-shadow: 0 0 20px rgba(139, 58, 58, 0.5), 4px 4px 0px rgba(0, 0, 0, 0.8);
+}
+
+.pixel-btn-accent {
+  background: #c9a961;
+  color: #1a1625;
+  border-color: #a98951;
+}
+
+.pixel-btn-accent:hover {
+  background: #d9b971;
+  box-shadow: 0 0 20px rgba(201, 169, 97, 0.5), 4px 4px 0px rgba(0, 0, 0, 0.8);
+}
+
+.pixel-btn-purple {
+  background: #6b4f9b;
+  color: #f5f0e8;
+  border-color: #5b3f8b;
+}
+
+.pixel-btn-purple:hover {
+  background: #7b5fab;
+  box-shadow: 0 0 20px rgba(107, 79, 155, 0.5), 4px 4px 0px rgba(0, 0, 0, 0.8);
+}
+
+.pixel-btn-small {
+  padding: 8px 12px;
+  font-size: 8px;
+  border-width: 3px;
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.8);
+}
+
+.pixel-btn-icon {
+  padding: 10px;
+  font-size: 16px;
+  border-width: 3px;
+}
+
+/* Pixel Input Styles - Dark Fantasy */
+.pixel-input {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  padding: 10px;
+  border: 3px solid #4a3f5c;
+  background: #0d0b14;
+  color: #d4c5b9;
+  outline: none;
+}
+
+.pixel-input:focus {
+  border-color: #8b7ab8;
+  box-shadow: 0 0 15px rgba(139, 122, 184, 0.4);
+}
+
+/* Pixel Panel Styles - Dark Fantasy */
+.pixel-panel {
+  background: #1a1625;
+  border: 4px solid #4a3f5c;
+  box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.8);
+  position: relative;
+}
+
+.pixel-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 1px solid rgba(139, 122, 184, 0.1);
+  pointer-events: none;
+}
+
+.pixel-panel-header {
+  background: #2a1f3d;
+  border-bottom: 3px solid #4a3f5c;
+  padding: 10px;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #c9a961;
+}
+
+.pixel-panel-light {
+  background: rgba(26, 22, 37, 0.95);
+  border: 4px solid #4a3f5c;
+  box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.8), 0 0 30px rgba(139, 122, 184, 0.3);
+}
+
+/* Tool buttons */
+.tool-btn {
+  @apply flex items-center justify-center p-3 bg-[#2a1f3d] border-3 border-[#4a3f5c] text-[#d4c5b9] cursor-pointer transition-all hover:border-[#8b7ab8] hover:bg-[#3a2f4d];
+  min-height: 48px;
+}
+
+.tool-btn.active {
+  @apply bg-[#4a3f5c] border-[#8b7ab8] text-[#f5f0e8] shadow-[0_0_15px_rgba(139,122,184,0.5)];
+}
+
+.tool-btn:hover {
+  @apply transform scale-105;
+}
+
+/* Color grid */
+.color-grid {
+  @apply grid grid-cols-6 gap-1;
+}
+
+.color-swatch {
+  @apply w-full aspect-square border-2 border-[#4a3f5c] cursor-pointer transition-all hover:scale-110 hover:border-[#8b7ab8];
+}
+
+.color-swatch.active {
+  @apply border-[#c9a961] ring-2 ring-[#8b7ab8] ring-offset-2 ring-offset-[#1a1625];
+}
+
+/* Animated Background */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Text Shadow for Pixel Font - Dark Fantasy */
+.text-pixel-shadow {
+  text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.9), 0 0 20px rgba(201, 169, 97, 0.4);
+}
+
+/* Login Panel Style - Dark Fantasy */
+.login-panel {
+  background: rgba(26, 22, 37, 0.95);
+  border: 4px solid #4a3f5c;
+  box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.9), 0 0 40px rgba(139, 122, 184, 0.4);
+  color: #d4c5b9;
+  position: relative;
+}
+
+.login-panel::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #8b7ab8, #c9a961, #8b7ab8);
+  z-index: -1;
+  opacity: 0.3;
+  filter: blur(10px);
+}
+
+/* Tab Styles - Dark Fantasy */
+.pixel-tabs {
+  display: flex;
+  gap: 0;
+}
+
+.pixel-tab {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+  padding: 8px 16px;
+  border: 3px solid #4a3f5c;
+  background: #1a1625;
+  color: #7a7288;
+  cursor: pointer;
+  border-bottom: none;
+  margin-bottom: -3px;
+  transition: all 0.2s;
+}
+
+.pixel-tab.active {
+  background: #8b7ab8;
+  color: #f5f0e8;
+  border-color: #a89bc9;
+  z-index: 1;
+  box-shadow: 0 0 15px rgba(139, 122, 184, 0.6);
+}
+
+.pixel-tab:hover:not(.active) {
+  background: #2a1f3d;
+  color: #d4c5b9;
+}
+
+/* Spotify Large Icon Area - Dark Fantasy */
+.spotify-icon-area {
+  background: linear-gradient(135deg, #2a1f3d 0%, #3a2f4d 100%);
+  border: 4px solid #4a3f5c;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.4);
+  position: relative;
+}
+
+.spotify-icon-area::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, rgba(139, 122, 184, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Glow effects for interactive elements */
+.glow-purple {
+  box-shadow: 0 0 20px rgba(139, 122, 184, 0.5);
+}
+
+.glow-gold {
+  box-shadow: 0 0 20px rgba(201, 169, 97, 0.5);
+}
+
+/* Input styles for login */
+.dark-input {
+  background: #0d0b14;
+  border: 3px solid #4a3f5c;
+  color: #d4c5b9;
+  font-family: Arial, sans-serif;
+}
+
+.dark-input:focus {
+  border-color: #8b7ab8;
+  outline: none;
+  box-shadow: 0 0 10px rgba(139, 122, 184, 0.4);
+}
